@@ -1,0 +1,15 @@
+name: TerminatorPlus
+main: net.nuggetmc.tplus.TerminatorPlus
+version: ${version}
+api-version: 1.21
+author: HorseNuggets
+
+permissions:
+  terminatorplus.*:
+    description: TerminatorPlus parent permission.
+    default: op
+    children:
+      terminatorplus.manage: true
+  terminatorplus.manage:
+    description: Allows for TerminatorPlus bot management and AI commands.
+    default: op

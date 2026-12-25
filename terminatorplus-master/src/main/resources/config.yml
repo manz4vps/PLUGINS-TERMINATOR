@@ -1,0 +1,11 @@
+# TerminatorPlus AI settings
+ai:
+  enabled: true
+  tick-period: 2
+  follow-stop-distance: 3.2
+  combat-range: 3.4
+  attack-cooldown-ms: 850
+  pathfinding:
+    max-search-distance: 36
+    max-visited-nodes: 180
+    allow-block-placement: false
