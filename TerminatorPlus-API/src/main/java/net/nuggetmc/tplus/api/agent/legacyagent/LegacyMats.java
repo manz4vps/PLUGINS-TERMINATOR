@@ -387,8 +387,7 @@ public class LegacyMats {
     			case CACTUS:
     			case DRAGON_EGG:
     			case TURTLE_EGG:
-    			case CHAIN:
-    			case IRON_BARS:
+        			case IRON_BARS:
     			case LANTERN:
     			case SOUL_LANTERN:
     			case ANVIL:
