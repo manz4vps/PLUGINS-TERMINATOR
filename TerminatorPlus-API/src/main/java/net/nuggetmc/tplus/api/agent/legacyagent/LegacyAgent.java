@@ -103,7 +103,7 @@ public class LegacyAgent extends Agent {
     }
 
     private void tickBot(Terminator bot) {
-        if (!bot.isBotAlive()) {
+        if (!bot.isBotAlive() || getControlled().contains(bot)) {
             return;
         }
 
@@ -1314,7 +1314,7 @@ public class LegacyAgent extends Agent {
                 bot.look(BlockFace.DOWN);
                 bot.punch();
 
-                Boat boat = (Boat) world.spawnEntity(place, EntityType.OAK_BOAT);
+                Boat boat = (Boat) world.spawnEntity(place, EntityType.BOAT);
 
                 scheduler.runTaskLater(plugin, () -> {
                     if (!boat.isDead()) {

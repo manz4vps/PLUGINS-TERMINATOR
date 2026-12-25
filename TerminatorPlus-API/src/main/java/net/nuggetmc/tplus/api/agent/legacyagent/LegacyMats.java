@@ -132,6 +132,7 @@ public class LegacyMats {
     
     public static final Set<Material> OBSTACLES = new HashSet<>(concatTypes(Lists.newArrayList(
     	Material.IRON_BARS,
+    	Material.CHAIN,
     	Material.END_ROD,
     	Material.LIGHTNING_ROD,
     	Material.COBWEB,
@@ -281,6 +282,9 @@ public class LegacyMats {
     
     public static boolean canPlaceWater(Block block, Optional<Double> entityYPos) {
     	if (isSolid(block.getType())) {
+    		if (block.getType() == Material.CHAIN && ((Chain)block.getBlockData()).getAxis() == Axis.Y
+    			&& !((Chain)block.getBlockData()).isWaterlogged())
+    			return false;
     		if ((block.getType().data == Leaves.class || block.getType() == Material.MANGROVE_ROOTS
     			|| block.getType() == Material.IRON_BARS || block.getType().name().endsWith("GLASS_PANE"))
     			&& !((Waterlogged)block.getBlockData()).isWaterlogged())
@@ -383,7 +387,8 @@ public class LegacyMats {
     			case CACTUS:
     			case DRAGON_EGG:
     			case TURTLE_EGG:
-        			case IRON_BARS:
+    			case CHAIN:
+    			case IRON_BARS:
     			case LANTERN:
     			case SOUL_LANTERN:
     			case ANVIL:

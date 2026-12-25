@@ -36,7 +36,7 @@ Terminator terminator = TerminatorPlusAPI.getBotManager().createBot(location, "B
 
 ### Version Support
 
-This upstream project was built for [Paper 1.21.1](https://papermc.io/downloads/all). The TerminatorPlus AI fork is being retargeted to Paper 1.21.11; see README-TERMINTORPLUS-AI.md.
+This plugin requires [Paper 1.21.1](https://papermc.io/downloads/all).
 
 ### Future Updates
 

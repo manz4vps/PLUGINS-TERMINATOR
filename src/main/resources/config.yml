@@ -1,11 +1,17 @@
-# TerminatorPlus AI settings
-ai:
-  enabled: true
-  tick-period: 2
-  follow-stop-distance: 3.2
-  combat-range: 3.4
-  attack-cooldown-ms: 850
-  pathfinding:
-    max-search-distance: 36
-    max-visited-nodes: 180
-    allow-block-placement: false
+# Pengaturan Terminator pendamping (/terminator)
+follow:
+  distance: 3.0          # berhenti sedekat ini dari player
+  speed: 0.25            # blok per tick (0.1 - 0.35)
+  repath-ticks: 10       # seberapa sering jalur dihitung ulang
+  max-path-nodes: 2000   # batas pencarian; kecilkan jika server lag
+  max-drop: 3            # turun paling dalam (blok)
+combat:
+  assist-player: true    # bantu saat player menyerang monster
+  protect-player: true   # lindungi saat player diserang monster
+  attack-range: 3.0
+  attack-cooldown-ticks: 12
+  max-chase-distance: 16.0   # jarak monster maksimal dari player
+blocks:
+  allow-pillar: true     # pasang pijakan sementara (hanya di udara)
+  material: COBBLESTONE
+  lifetime-seconds: 15   # pijakan dihapus otomatis

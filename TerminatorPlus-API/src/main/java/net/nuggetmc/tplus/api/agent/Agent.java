@@ -15,6 +15,7 @@ import org.bukkit.scheduler.BukkitScheduler;
 import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 public abstract class Agent {
 
@@ -28,6 +29,13 @@ public abstract class Agent {
     protected int taskID;
 
     protected boolean drops;
+
+    /** Bot yang dikendalikan /terminator; AI bawaan melewatinya. */
+    private final Set<Terminator> controlled = ConcurrentHashMap.newKeySet();
+
+    public Set<Terminator> getControlled() {
+        return controlled;
+    }
 
     public Agent(BotManager manager, Plugin plugin) {
         this.plugin = plugin;

@@ -1,6 +1,6 @@
 plugins {
     `java-library`
-    id("io.papermc.paperweight.userdev") version "2.0.0-beta.24"
+    id("io.papermc.paperweight.userdev") version "1.7.5"
     id("net.nuggetmc.java-conventions")
 }
 
@@ -13,11 +13,10 @@ java {
 }
 
 dependencies {
-    paperweight.paperDevBundle("1.21.11-R0.1-SNAPSHOT")
+    paperweight.paperDevBundle("1.21.1-R0.1-SNAPSHOT")
 
     //add the TerminatorPlus-API module
     implementation(project(":TerminatorPlus-API"))
-    implementation("commons-lang:commons-lang:2.6")
 }
 
 tasks {

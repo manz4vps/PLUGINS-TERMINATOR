@@ -4,9 +4,8 @@ import net.nuggetmc.tplus.api.TerminatorPlusAPI;
 import net.nuggetmc.tplus.bot.BotManagerImpl;
 import net.nuggetmc.tplus.bridge.InternalBridgeImpl;
 import net.nuggetmc.tplus.command.CommandHandler;
-import net.nuggetmc.tplus.command.TerminatorCommand;
-import net.nuggetmc.tplus.bot.TerminatorAIController;
-import org.bukkit.craftbukkit.CraftServer;
+import net.nuggetmc.tplus.companion.CompanionController;
+import net.nuggetmc.tplus.companion.TerminatorCommand;
 import org.bukkit.Bukkit;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -15,7 +14,7 @@ import java.util.Arrays;
 
 public class TerminatorPlus extends JavaPlugin {
 
-    public static final String REQUIRED_VERSION = "1.21.11";
+    public static final String REQUIRED_VERSION = "1.21.1";
 
     private static TerminatorPlus instance;
     private static String version;
@@ -25,7 +24,7 @@ public class TerminatorPlus extends JavaPlugin {
 
     private BotManagerImpl manager;
     private CommandHandler handler;
-    private TerminatorAIController aiController;
+    private CompanionController companions;
 
     public static TerminatorPlus getInstance() {
         return instance;
@@ -57,24 +56,25 @@ public class TerminatorPlus extends JavaPlugin {
         version = getDescription().getVersion();
 
         mcVersion = Bukkit.getServer().getMinecraftVersion();
-        // The fork is NMS-bound to Paper 1.21.11. Other versions are not claimed compatible.
         correctVersion = mcVersion.equals(REQUIRED_VERSION);
         getLogger().info("Running on version: " + mcVersion + ", required version: " + REQUIRED_VERSION + ", correct version: " + correctVersion);
 
         // Create Instances
-        saveDefaultConfig();
         this.manager = new BotManagerImpl();
         this.handler = new CommandHandler(this);
-        this.aiController = new TerminatorAIController(this);
-        getServer().getPluginManager().registerEvents(aiController, this);
-        ((CraftServer) getServer()).getCommandMap().register(getName().toLowerCase(), new TerminatorCommand(this, aiController));
-        aiController.start();
 
         TerminatorPlusAPI.setBotManager(manager);
         TerminatorPlusAPI.setInternalBridge(new InternalBridgeImpl());
 
         // Register event listeners
         this.registerEvents(manager);
+
+        saveDefaultConfig();
+        this.companions = new CompanionController(this);
+        this.registerEvents(companions);
+        TerminatorCommand command = new TerminatorCommand(this, companions);
+        getCommand("terminator").setExecutor(command);
+        getCommand("terminator").setTabCompleter(command);
 
         if (!correctVersion) {
             for (int i = 0; i < 20; i++) { // Kids are stupid so we need to make sure they see this
@@ -89,8 +89,8 @@ public class TerminatorPlus extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        if (aiController != null) aiController.shutdown();
-        if (manager != null) manager.reset();
+        if (companions != null) companions.shutdown();
+        manager.reset();
     }
 
     private void registerEvents(Listener... listeners) {
