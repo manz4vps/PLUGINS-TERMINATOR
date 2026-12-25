@@ -17,6 +17,7 @@ dependencies {
 
     //add the TerminatorPlus-API module
     implementation(project(":TerminatorPlus-API"))
+    implementation("commons-lang:commons-lang:2.6")
 }
 
 tasks {
