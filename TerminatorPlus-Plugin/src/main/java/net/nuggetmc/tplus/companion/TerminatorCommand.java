@@ -56,32 +56,36 @@ public final class TerminatorCommand implements TabExecutor {
                 if (args.length != needed) {
                     return error(sender, "Pakai: /terminator " + sub + " <npc>" + (needed == 3 ? " <player>" : ""));
                 }
-                Terminator bot = find(args[1]);
-                if (bot == null) return error(sender, "Terminator '" + args[1] + "' tidak ditemukan. Cek /terminator list.");
-                switch (sub) {
-                    case "remove" -> {
-                        companions.release(bot);
-                        bot.removeBot();
-                        plugin.getManager().remove(bot);
-                    }
-                    case "stop" -> companions.idle(bot);
-                    case "release" -> companions.release(bot);
-                    case "come" -> {
-                        if (!(sender instanceof Player player)) return error(sender, "Hanya bisa dipakai di dalam game.");
-                        if (!player.getWorld().equals(bot.getLocation().getWorld())) {
-                            return error(sender, "Terminator ada di dunia lain.");
-                        }
-                        companions.come(bot, player.getLocation());
-                    }
-                    case "follow" -> {
-                        Player target = Bukkit.getPlayerExact(args[2]);
-                        if (target == null || plugin.getManager().getBot(target.getEntityId()) != null) {
-                            return error(sender, "Player '" + args[2] + "' tidak ditemukan.");
-                        }
-                        companions.follow(bot, target);
+                List<Terminator> bots = findAll(args[1]);
+                if (bots.isEmpty()) return error(sender, "Terminator '" + args[1] + "' tidak ditemukan. Cek /terminator list.");
+                Player target = null;
+                if (sub.equals("follow")) {
+                    target = Bukkit.getPlayerExact(args[2]);
+                    if (target == null || plugin.getManager().getBot(target.getEntityId()) != null) {
+                        return error(sender, "Player '" + args[2] + "' tidak ditemukan.");
                     }
                 }
-                sender.sendMessage(ChatColor.GREEN + "Perintah " + sub + " dijalankan untuk " + args[1] + ".");
+                if (sub.equals("come")) {
+                    if (!(sender instanceof Player player)) return error(sender, "Hanya bisa dipakai di dalam game.");
+                    for (Terminator bot : bots) {
+                        if (player.getWorld().equals(bot.getLocation().getWorld())) companions.come(bot, player.getLocation());
+                    }
+                } else {
+                    for (Terminator bot : bots) {
+                        switch (sub) {
+                            case "remove" -> {
+                                companions.release(bot);
+                                bot.removeBot();
+                                plugin.getManager().remove(bot);
+                            }
+                            case "stop" -> companions.idle(bot);
+                            case "release" -> companions.release(bot);
+                            case "follow" -> companions.follow(bot, target);
+                        }
+                    }
+                }
+                sender.sendMessage(ChatColor.GREEN + "Perintah " + sub + " dijalankan untuk " + bots.size()
+                        + " bot bernama " + args[1] + ".");
             }
             default -> {
                 return error(sender, "Perintah tidak dikenal. Ketik /terminator help.");
@@ -90,8 +94,15 @@ public final class TerminatorCommand implements TabExecutor {
         return true;
     }
 
+    /** Ambil semua bot dengan nama yang sama; /bot multi membuat grup bernama identik. */
+    private List<Terminator> findAll(String name) {
+        return plugin.getManager().fetch().stream()
+                .filter(bot -> bot.getBotName().equalsIgnoreCase(name))
+                .toList();
+    }
+
     private Terminator find(String name) {
-        return plugin.getManager().getFirst(name, null);
+        return findAll(name).stream().findFirst().orElse(null);
     }
 
     private static boolean error(CommandSender sender, String message) {

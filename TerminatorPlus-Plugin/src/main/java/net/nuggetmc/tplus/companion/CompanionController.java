@@ -150,7 +150,7 @@ public final class CompanionController implements Listener {
             goal = player.getLocation();
             stopAt = plugin.getConfig().getDouble("follow.distance", 3);
             if (loc.distance(goal) <= stopAt && bot.getBukkitEntity().hasLineOfSight(player)) {
-                if (bot.tickDelay(5)) bot.faceLocation(player.getEyeLocation());
+                if (bot.tickDelay(5)) bot.faceLocation(player.getLocation().clone().add(0, 0.9, 0));
                 return;
             }
         } else if (s.come != null && s.come.getWorld().equals(loc.getWorld())) {
@@ -199,7 +199,7 @@ public final class CompanionController implements Listener {
 
         Pos next = s.path.get(s.index);
         double dx = next.x() + 0.5 - loc.getX(), dz = next.z() + 0.5 - loc.getZ();
-        bot.faceLocation(new Location(loc.getWorld(), next.x() + 0.5, next.y() + 1.6, next.z() + 0.5));
+        bot.faceLocation(new Location(loc.getWorld(), next.x() + 0.5, loc.getY() + 0.9, next.z() + 0.5));
         if (next.y() > loc.getY() + 0.6) {
             bot.jump(horizontal(dx, dz, Math.min(speed, 0.2)).setY(0.42));
         } else {
